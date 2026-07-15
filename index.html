@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Ali — GHL Expert & Automation Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0F14;
+    --bg-elevated: #121822;
+    --card: #161D28;
+    --line: #232B38;
+    --teal: #2FE0C4;
+    --amber: #F5A623;
+    --text: #E8ECF1;
+    --text-dim: #8B96A5;
+    --text-faint: #566072;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--teal);color:#0B0F14;}
+  a{color:inherit;text-decoration:none;}
+
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+  /* ===== NAV ===== */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:rgba(11,15,20,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:-0.02em;display:flex;align-items:center;gap:8px;}
+  .logo-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 12px var(--teal);}
+  .navlinks{display:flex;gap:36px;font-size:14px;color:var(--text-dim);}
+  .navlinks a{transition:color .2s;}
+  .navlinks a:hover{color:var(--teal);}
+  .nav-cta{
+    font-size:13px;font-family:'JetBrains Mono',monospace;
+    border:1px solid var(--teal);color:var(--teal);
+    padding:8px 16px;border-radius:6px;transition:all .2s;
+  }
+  .nav-cta:hover{background:var(--teal);color:#0B0F14;}
+  @media(max-width:780px){.navlinks{display:none;}}
+
+  /* ===== HERO ===== */
+  header.hero{
+    position:relative;
+    padding:170px 0 120px;
+    overflow:hidden;
+  }
+  .flow-canvas{
+    position:absolute;inset:0;z-index:0;opacity:0.5;
+    pointer-events:none;
+  }
+  .hero .wrap{position:relative;z-index:2;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal);
+    display:flex;align-items:center;gap:10px;margin-bottom:24px;letter-spacing:0.02em;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--teal);}
+  h1.hero-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:600;
+    font-size:clamp(38px,6vw,68px);
+    line-height:1.05;
+    letter-spacing:-0.02em;
+    max-width:780px;
+    margin-bottom:24px;
+  }
+  h1.hero-title span{color:var(--teal);}
+  .hero-sub{
+    font-size:18px;color:var(--text-dim);max-width:560px;margin-bottom:40px;
+  }
+  .hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:64px;}
+  .btn-primary{
+    background:var(--teal);color:#08120F;font-weight:600;font-size:15px;
+    padding:14px 26px;border-radius:8px;display:inline-flex;align-items:center;gap:8px;
+    transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(47,224,196,0.25);}
+  .btn-secondary{
+    border:1px solid var(--line);color:var(--text);font-size:15px;font-weight:500;
+    padding:14px 26px;border-radius:8px;transition:border-color .2s;
+  }
+  .btn-secondary:hover{border-color:var(--text-dim);}
+
+  .pipeline-strip{
+    display:flex;align-items:center;gap:0;flex-wrap:wrap;
+    border:1px solid var(--line);border-radius:12px;background:var(--bg-elevated);
+    padding:22px 26px;
+  }
+  .pipeline-node{
+    display:flex;align-items:center;gap:10px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--text-dim);
+  }
+  .pipeline-node .dot{width:6px;height:6px;border-radius:50%;background:var(--text-faint);}
+  .pipeline-node.active .dot{background:var(--teal);box-shadow:0 0 8px var(--teal);}
+  .pipeline-node.active{color:var(--text);}
+  .pipeline-arrow{color:var(--text-faint);margin:0 18px;font-size:14px;}
+  @media(max-width:780px){.pipeline-strip{display:none;}}
+
+  /* ===== SECTION HEADERS ===== */
+  .section{padding:100px 0;border-top:1px solid var(--line);}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px;gap:24px;flex-wrap:wrap;}
+  .section-num{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:13px;margin-bottom:12px;}
+  .section-title{font-family:'Space Grotesk',sans-serif;font-size:clamp(28px,3.6vw,40px);font-weight:600;letter-spacing:-0.01em;}
+  .section-desc{color:var(--text-dim);max-width:420px;font-size:15px;}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:start;}
+  .about-text p{color:var(--text-dim);font-size:16px;margin-bottom:20px;max-width:520px;}
+  .about-text strong{color:var(--text);font-weight:600;}
+  .stat-block{border-left:2px solid var(--line);padding-left:20px;margin-bottom:28px;}
+  .stat-block.active{border-color:var(--teal);}
+  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:600;color:var(--text);}
+  .stat-label{font-size:13px;color:var(--text-faint);text-transform:uppercase;letter-spacing:0.05em;margin-top:4px;}
+  @media(max-width:780px){.about-grid{grid-template-columns:1fr;}}
+
+  /* ===== SERVICES ===== */
+  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+  .service-card{background:var(--card);padding:32px;}
+  .service-icon{width:36px;height:36px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:20px;color:var(--teal);font-family:'JetBrains Mono',monospace;font-size:14px;}
+  .service-card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;margin-bottom:10px;}
+  .service-card p{font-size:14px;color:var(--text-dim);}
+  @media(max-width:780px){.services-grid{grid-template-columns:1fr;}}
+
+  /* ===== PROJECTS (case studies) ===== */
+  .project{
+    border:1px solid var(--line);border-radius:16px;background:var(--card);
+    margin-bottom:24px;overflow:hidden;
+  }
+  .project-head{
+    padding:32px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;
+  }
+  .project-tag{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--amber);
+    border:1px solid rgba(245,166,35,0.3);background:rgba(245,166,35,0.08);
+    padding:4px 10px;border-radius:20px;white-space:nowrap;height:fit-content;
+  }
+  .project-title{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:600;}
+  .project-sub{font-size:14px;color:var(--text-dim);margin-top:4px;}
+  .project-toggle{display:none;}
+  .project-body{
+    max-height:none;overflow:visible;
+  }
+  .project-body-inner{padding:0 32px 36px;display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  .project-media{
+    background:var(--bg-elevated);border:1px solid var(--line);border-radius:10px;
+    aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;
+    color:var(--text-faint);font-family:'JetBrains Mono',monospace;font-size:12px;text-align:center;padding:16px;
+    overflow:hidden;
+  }
+  .project-media img, .project-media video{width:100%;height:100%;object-fit:contain;border-radius:9px;}
+  .project-gallery{
+    grid-column:1 / -1;
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:8px;
+  }
+  .project-gallery figure{margin:0;}
+  .project-gallery img{
+    width:100%;display:block;border-radius:10px;border:1px solid var(--line);background:var(--bg-elevated);
+  }
+  .project-gallery figcaption{
+    font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);margin-top:8px;text-align:center;
+  }
+  .project-flow{font-size:13px;}
+  .flow-step{display:flex;gap:14px;margin-bottom:16px;}
+  .flow-step .flow-label{
+    font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--teal);
+    text-transform:uppercase;letter-spacing:0.05em;min-width:64px;padding-top:2px;
+  }
+  .flow-step p{color:var(--text-dim);font-size:14px;}
+  @media(max-width:780px){.project-body-inner{grid-template-columns:1fr;}.project-head{grid-template-columns:auto 1fr;}.project-tag{display:none;}}
+
+  /* ===== CERT ===== */
+  .cert-card{
+    display:flex;align-items:center;gap:28px;border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(135deg, rgba(47,224,196,0.06), transparent);
+    padding:32px;flex-wrap:wrap;
+  }
+  .cert-badge{
+    width:64px;height:64px;border-radius:12px;background:var(--teal);color:#08120F;
+    display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:22px;flex-shrink:0;
+  }
+  .cert-info h3{font-family:'Space Grotesk',sans-serif;font-size:19px;margin-bottom:6px;}
+  .cert-info p{color:var(--text-dim);font-size:14px;}
+  .cert-info .cert-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--text-faint);margin-top:8px;}
+
+  /* ===== WHY WORK WITH ME ===== */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .why-card{padding:28px 0;border-top:1px solid var(--line);}
+  .why-num{font-family:'JetBrains Mono',monospace;color:var(--text-faint);font-size:12px;margin-bottom:14px;}
+  .why-card h3{font-family:'Space Grotesk',sans-serif;font-size:16px;margin-bottom:8px;}
+  .why-card p{font-size:14px;color:var(--text-dim);}
+  @media(max-width:780px){.why-grid{grid-template-columns:1fr;}}
+
+  /* ===== CONTACT ===== */
+  .contact-section{padding:120px 0;text-align:center;position:relative;}
+  .contact-section .section-title{font-size:clamp(32px,5vw,52px);max-width:700px;margin:0 auto 20px;}
+  .contact-section p{color:var(--text-dim);max-width:460px;margin:0 auto 40px;}
+  .contact-ctas{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-faint);flex-wrap:wrap;gap:12px;}
+  footer a:hover{color:var(--teal);}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo"><span class="logo-dot"></span>AHMED ALI</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="mailto:ahmedali28august@gmail.com" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas class="flow-canvas" id="flowCanvas"></canvas>
+  <div class="wrap">
+    <div class="eyebrow mono">GHL CERTIFIED &nbsp;·&nbsp; LAHORE, PAKISTAN &nbsp;·&nbsp; AVAILABLE REMOTE</div>
+    <h1 class="hero-title">I build the systems that turn <span>leads into booked clients</span> — inside GoHighLevel.</h1>
+    <p class="hero-sub">GHL Expert, Funnel Builder & Automation Specialist. I design the full pipeline — capture, chatbot, workflow, follow-up — so business owners stop chasing leads manually.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn-primary">View my work →</a>
+      <a href="mailto:ahmedali28august@gmail.com?subject=Free%20Consult%20Request&body=Hi%20Ahmed%2C%0A%0AI'd%20like%20to%20book%20a%20free%20consult%20to%20discuss%3A%0A%0A-%20What%20I%20need%20automated%3A%20%0A-%20My%20business%2Fcompany%3A%20%0A-%20Best%20time%20to%20reach%20me%3A%20%0A%0AThanks!" class="btn-secondary">Book a free consult</a>
+    </div>
+    <div class="pipeline-strip mono">
+      <div class="pipeline-node active"><span class="dot"></span>CAPTURE</div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-node active"><span class="dot"></span>AUTOMATE</div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-node active"><span class="dot"></span>CONVERT</div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-node"><span class="dot"></span>GROW</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== ABOUT ===== -->
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <div class="section-num mono">01 / ABOUT</div>
+        <h2 class="section-title" style="margin-bottom:28px;">Software engineering background. GHL-obsessed builder.</h2>
+        <p>I'm a Software Engineering student at GCU Lahore who went deep on <strong>GoHighLevel</strong> — not just the no-code side, but the API underneath it. That combination means I don't just drag-and-drop workflows; I understand what's happening when a contact is created, a webhook fires, or a custom field updates.</p>
+        <p>I'm <strong>GHL Certified</strong> (30-Day Bootcamp, 31.5 hours) and I've spent that training building real systems: Voice AI agents that book appointments, chatbots that qualify leads, and QR-triggered workflows that turn a scanned business card into an automated follow-up sequence.</p>
+        <p>Currently expanding into <strong>n8n</strong> to connect AI-generated content directly into GHL — because the next edge in automation is AI + CRM working together.</p>
+      </div>
+      <div class="reveal">
+        <!-- Replace src below with your photo once uploaded: assets/profile.jpg -->
+        <div style="width:100%;aspect-ratio:1/1;max-width:220px;border-radius:14px;border:1px solid var(--line);background:var(--bg-elevated);display:flex;align-items:center;justify-content:center;margin-bottom:32px;overflow:hidden;">
+          <img src="assets/profile.jpg" alt="Ahmed Ali" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=&quot;mono&quot; style=&quot;color:var(--text-faint);font-size:12px;text-align:center;padding:16px;&quot;>PHOTO PLACEHOLDER<br>assets/profile.jpg</span>'">
+        </div>
+        <div class="stat-block active">
+          <div class="stat-num">30-Day</div>
+          <div class="stat-label mono">GHL Bootcamp — Certified</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">9+</div>
+          <div class="stat-label mono">Live workflows & automations built</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">API</div>
+          <div class="stat-label mono">Private integrations · HTTP 201 verified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-num mono">02 / SERVICES</div>
+        <h2 class="section-title">What I set up inside your CRM</h2>
+      </div>
+      <p class="section-desc">Every service below is something I've built and tested in live GHL sub-accounts — not theory.</p>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-icon">01</div>
+        <h3>Funnels & Websites</h3>
+        <p>Landing pages, funnels, and full websites built inside GHL — designed to convert visitors into booked calls.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">02</div>
+        <h3>Workflow Automation</h3>
+        <p>Trigger-based sequences — tagging, follow-ups, appointment booking, QR-code campaigns — so nothing falls through manually.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">03</div>
+        <h3>Voice & Chat AI Agents</h3>
+        <p>Custom AI agents that route calls, book on your calendar, and populate CRM fields — like my multi-executive agent "Jessica."</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">04</div>
+        <h3>API & Integrations</h3>
+        <p>Private Integration Tokens, custom field automation, and connecting GHL to outside tools via API or n8n.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">05</div>
+        <h3>Reputation & Community</h3>
+        <p>Google Business Profile automation, review requests, and Communities/Memberships for content hosting.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">06</div>
+        <h3>Content & Blog Setup</h3>
+        <p>Blog publishing inside GHL built for SEO, plus ongoing content workflows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROJECTS ===== -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-num mono">03 / SELECTED WORK</div>
+        <h2 class="section-title">Case studies</h2>
+      </div>
+      <p class="section-desc">Click any project to see the build, the tools, and the demo.</p>
+    </div>
+
+    <!-- PROJECT: FUNNEL -->
+    <div class="project reveal" data-project>
+      <div class="project-head" data-toggle>
+        <span class="project-tag mono">FUNNEL BUILDER</span>
+        <div>
+          <div class="project-title">Multi-Step Funnel Builds</div>
+          <div class="project-sub">Landing pages and funnel sequences built inside GHL</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-media"><img src="assets/funnel-list.png" alt="GHL Funnels list showing multiple funnels built"></div>
+          <div class="project-flow">
+            <div class="flow-step"><span class="flow-label mono">Problem</span><p>Clients needed multi-step funnels — not just single landing pages — to guide visitors from first click to booked appointment.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Built</span><p>A set of funnels built directly inside GHL's funnel builder, structured for lead capture through conversion.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Tools</span><p>GHL Funnel Builder, Landing Pages</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2 -->
+    <div class="project reveal" data-project>
+      <div class="project-head" data-toggle>
+        <span class="project-tag mono">AUTOMATION</span>
+        <div>
+          <div class="project-title">QR Code Promo Automation System</div>
+          <div class="project-sub">Purchase triggers, send sequences, and click tracking — all automated</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner" style="grid-template-columns:1fr;">
+          <div class="project-flow">
+            <div class="flow-step"><span class="flow-label mono">Problem</span><p>A QR-code promo campaign needed to track purchases, send offers, and log link clicks without manual follow-up.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Built</span><p>3 connected workflows: purchase trigger, automated sending sequence, and trigger-link click tracking.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Tools</span><p>GHL Workflows, Trigger Links, Tagging</p></div>
+          </div>
+          <div class="project-gallery">
+            <figure>
+              <img src="assets/qr-purchased.png" alt="QR code promo purchased workflow">
+              <figcaption>Purchase Trigger Workflow</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/qr-sending.png" alt="QR code promo sending workflow">
+              <figcaption>Automated Sending Workflow</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/qr-tracking.png" alt="QR code promo trigger link tracking workflow">
+              <figcaption>Trigger Link Click Tracking</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 3 -->
+    <div class="project reveal" data-project>
+      <div class="project-head" data-toggle>
+        <span class="project-tag mono">LEAD CAPTURE</span>
+        <div>
+          <div class="project-title">Business Card Scan → Appointment Booking</div>
+          <div class="project-sub">From scanned lead to booked calendar slot, fully automated</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner" style="grid-template-columns:1fr;">
+          <div class="project-flow">
+            <div class="flow-step"><span class="flow-label mono">Problem</span><p>Leads collected via scanned business cards need instant follow-up — waiting a day loses the deal.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Built</span><p>A scan-to-CRM workflow that fires an immediate follow-up, then routes into an appointment booking calendar.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Tools</span><p>GHL Workflows, Appointment Calendar, Contact Tagging</p></div>
+          </div>
+          <div class="project-gallery">
+            <figure>
+              <img src="assets/business-card.png" alt="Business Card Scanning follow-up workflow">
+              <figcaption>Business Card Scan → Follow-Up Workflow</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/appointment-booking.png" alt="Appointment Booking Calendar workflow">
+              <figcaption>Appointment Booking Calendar Workflow</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 4 -->
+    <div class="project reveal" data-project>
+      <div class="project-head" data-toggle>
+        <span class="project-tag mono">CONVERSATIONAL AI</span>
+        <div>
+          <div class="project-title">Conversational AI Chatbot</div>
+          <div class="project-sub">Qualifies and engages leads automatically, 24/7</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-media"><video controls preload="metadata" src="assets/chatbot-demo.mp4"></video></div>
+          <div class="project-flow">
+            <div class="flow-step"><span class="flow-label mono">Problem</span><p>Businesses lose leads that message after hours or before a human can respond.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Built</span><p>A Conversational AI bot that engages, qualifies, and hands off warm leads inside GHL.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Tools</span><p>GHL Conversational AI, Workflow Triggers</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 5 -->
+    <div class="project reveal" data-project>
+      <div class="project-head" data-toggle>
+        <span class="project-tag mono">COMMUNITY</span>
+        <div>
+          <div class="project-title">Community & Content Hosting Setup</div>
+          <div class="project-sub">A dedicated space for course and content delivery</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-media"><img src="assets/community.png" alt="TechEra Solutions Community setup in GHL"></div>
+          <div class="project-flow">
+            <div class="flow-step"><span class="flow-label mono">Problem</span><p>Clients running courses or memberships needed one branded space to host content and engage members.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Built</span><p>A GHL Community configured for content hosting and member engagement.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Tools</span><p>GHL Communities & Memberships</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 6 -->
+    <div class="project reveal" data-project>
+      <div class="project-head" data-toggle>
+        <span class="project-tag mono">WEBSITE</span>
+        <div>
+          <div class="project-title">TechEra Website & Funnel Build</div>
+          <div class="project-sub">Full site built end-to-end inside GHL</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-media"><video controls preload="metadata" src="assets/techera-demo.mp4"></video></div>
+          <div class="project-flow">
+            <div class="flow-step"><span class="flow-label mono">Problem</span><p>TechEra needed a brand website and funnel that could go live fast without leaving the GHL ecosystem.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Built</span><p>A full website and funnel, designed and published directly in GHL's builder.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Tools</span><p>GHL Website & Funnel Builder</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 7 -->
+    <div class="project reveal" data-project>
+      <div class="project-head" data-toggle>
+        <span class="project-tag mono">CONTENT</span>
+        <div>
+          <div class="project-title">Blog Setup & SEO Publishing</div>
+          <div class="project-sub">Built for organic traffic, inside the CRM</div>
+        </div>
+        <div class="project-toggle">+</div>
+      </div>
+      <div class="project-body">
+        <div class="project-body-inner">
+          <div class="project-media"><video controls preload="metadata" src="assets/blog-demo.mp4"></video></div>
+          <div class="project-flow">
+            <div class="flow-step"><span class="flow-label mono">Problem</span><p>A business needed SEO-friendly content published without adding another platform to manage.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Built</span><p>A blog set up and published directly inside GHL's blog module.</p></div>
+            <div class="flow-step"><span class="flow-label mono">Tools</span><p>GHL Blog Module</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CERTIFICATION ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-num mono">04 / CREDENTIAL</div>
+        <h2 class="section-title">Certified, not just self-taught</h2>
+      </div>
+    </div>
+    <div class="cert-card reveal" style="align-items:stretch;gap:0;padding:0;overflow:hidden;">
+      <div class="cert-image-wrap" style="flex:1;min-width:280px;background:var(--bg-elevated);display:flex;align-items:center;justify-content:center;padding:20px;">
+        <img src="assets/certificate.png" alt="GoHighLevel 30 Day Bootcamp Certificate - Ahmed Ali" style="width:100%;border-radius:8px;border:1px solid var(--line);">
+      </div>
+      <div class="cert-info" style="flex:1;min-width:280px;padding:36px;display:flex;flex-direction:column;justify-content:center;">
+        <div class="cert-badge" style="margin-bottom:20px;">GHL</div>
+        <h3>GoHighLevel 30-Day Bootcamp: Zero to GHL Certified Expertise</h3>
+        <p>Udemy · Instructors: Priya Jaganathan, Jithin Sujala</p>
+        <div class="cert-meta">31.5 TOTAL HOURS · COMPLETED JULY 2026<br>CERT NO. UC-e5abb2ec-d3f3-47b2-8380-d3cc99c82753</div>
+        <a href="https://ude.my/UC-e5abb2ec-d3f3-47b2-8380-d3cc99c82753" class="mono" style="margin-top:16px;font-size:12px;color:var(--teal);display:inline-flex;align-items:center;gap:6px;">Verify certificate →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY WORK WITH ME ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-num mono">05 / WHY ME</div>
+        <h2 class="section-title">Why work with me</h2>
+      </div>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-num mono">—</div>
+        <h3>Engineer's understanding, no-code speed</h3>
+        <p>I know what's happening under the hood — API calls, webhooks, custom fields — so I debug faster and build systems that don't break.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num mono">—</div>
+        <h3>I build the whole pipeline</h3>
+        <p>Not just a workflow here or a funnel there — I set up capture, automation, and conversion as one connected system.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num mono">—</div>
+        <h3>Direct communication, no middleman</h3>
+        <p>You work with me directly — clear updates, honest timelines, and no scope creep.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section class="contact-section" id="contact">
+  <div class="wrap">
+    <div class="section-num mono reveal">06 / CONTACT</div>
+    <h2 class="section-title reveal">Let's automate your business.</h2>
+    <p class="reveal">Tell me what's eating your time manually — I'll tell you exactly how GHL can take it off your plate.</p>
+    <div class="contact-ctas reveal">
+      <a href="mailto:ahmedali28august@gmail.com" class="btn-primary">ahmedali28august@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ahmed Ali</span>
+    <a href="mailto:ahmedali28august@gmail.com">ahmedali28august@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+  },{threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Projects are always expanded now — no accordion needed
+
+  // Animated flow canvas in hero (subtle nodes + connecting lines drifting)
+  const canvas = document.getElementById('flowCanvas');
+  const ctx = canvas.getContext('2d');
+  let w,h;
+  function resize(){
+    w = canvas.width = canvas.offsetWidth;
+    h = canvas.height = canvas.offsetHeight;
+  }
+  window.addEventListener('resize', resize);
+
+  const nodeCount = 22;
+  let nodes = [];
+  function initNodes(){
+    nodes = [];
+    for(let i=0;i<nodeCount;i++){
+      nodes.push({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        vx: (Math.random()-0.5)*0.25,
+        vy: (Math.random()-0.5)*0.25,
+        r: Math.random()*1.5+1
+      });
+    }
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,w,h);
+    for(let i=0;i<nodes.length;i++){
+      const n = nodes[i];
+      n.x += n.vx; n.y += n.vy;
+      if(n.x<0||n.x>w) n.vx*=-1;
+      if(n.y<0||n.y>h) n.vy*=-1;
+    }
+    for(let i=0;i<nodes.length;i++){
+      for(let j=i+1;j<nodes.length;j++){
+        const a=nodes[i], b=nodes[j];
+        const dist = Math.hypot(a.x-b.x, a.y-b.y);
+        if(dist<160){
+          ctx.strokeStyle = `rgba(47,224,196,${(1-dist/160)*0.18})`;
+          ctx.lineWidth=1;
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);
+          ctx.lineTo(b.x,b.y);
+          ctx.stroke();
+        }
+      }
+    }
+    nodes.forEach(n=>{
+      ctx.fillStyle='rgba(47,224,196,0.5)';
+      ctx.beginPath();
+      ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  setTimeout(()=>{ resize(); initNodes(); animate(); }, 100);
+</script>
+
+</body>
+</html>
